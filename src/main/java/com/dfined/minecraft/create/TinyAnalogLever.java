@@ -29,7 +29,6 @@ public class TinyAnalogLever implements IPanelCell, IPanelCellInfoProvider {
      * @param matrixStack positioned for this cell
      *                    scaled to 1/8 block size such that length and width of cell are 1.0
      *                    starting point is (0,0,0)
-     * @param buffer
      */
     @Override
     public void render(PoseStack matrixStack, MultiBufferSource buffer, int combinedLight, int combinedOverlay, float alpha) {
@@ -42,7 +41,6 @@ public class TinyAnalogLever implements IPanelCell, IPanelCellInfoProvider {
         float lhu0 = lu0 + ((lu1 - lu0) * 7f / 16f);
         float lhu1 = lhu0 + ((lu1 - lu0) * 2f / 16f);
         float lhv0 = lv0 + ((lv1 - lv0) * 6f / 16f);
-        float lhv1 = lv1;
 
         VertexConsumer builder = buffer.getBuffer((alpha == 1.0) ? RenderType.solid() : RenderType.translucent());
 
@@ -98,19 +96,19 @@ public class TinyAnalogLever implements IPanelCell, IPanelCellInfoProvider {
         float rotationAmount = 135f - (90f * (powerLevel / 15f));
         matrixStack.mulPose(Axis.XP.rotationDegrees(rotationAmount));
 
-        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lhv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
+        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
 
         matrixStack.mulPose(Axis.YP.rotationDegrees(90));
         matrixStack.translate(-x1, 0, x2);
-        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lhv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
+        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
 
         matrixStack.mulPose(Axis.YP.rotationDegrees(90));
         matrixStack.translate(-x1, 0, x2);
-        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lhv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
+        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
 
         matrixStack.mulPose(Axis.YP.rotationDegrees(90));
         matrixStack.translate(-x1, 0, x2);
-        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lhv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
+        RenderHelper.drawRectangle(builder, matrixStack, x1, x2, y1, y2, lhu1, lhu0, lv1, lhv0, combinedLight, 0xFFFFFFFF, alpha);
 
         matrixStack.mulPose(Axis.XP.rotationDegrees(-90));
         matrixStack.translate(0, -x1, y2);
@@ -176,7 +174,6 @@ public class TinyAnalogLever implements IPanelCell, IPanelCellInfoProvider {
      *
      * @param cellPos        The position of the clicked IPanelCell within the panel (this IPanelCell)
      * @param segmentClicked Which of nine segment within the cell were clicked.
-     * @param player
      * @return true if a change was made to the cell output
      */
     @Override
@@ -217,7 +214,7 @@ public class TinyAnalogLever implements IPanelCell, IPanelCellInfoProvider {
     @Override
     public void readNBT(CompoundTag compoundNBT) {
         this.powerLevel = compoundNBT.getInt("powerLevel");
-        if (compoundNBT.getString("baseSide").length() > 0)
+        if (!compoundNBT.getString("baseSide").isEmpty())
             this.baseSide = Side.valueOf(compoundNBT.getString("baseSide"));
         else
             baseSide = Side.BOTTOM;

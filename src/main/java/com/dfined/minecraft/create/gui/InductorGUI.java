@@ -40,7 +40,7 @@ public class InductorGUI extends Screen {
         int relY = (this.height - HEIGHT) / 2;
         Integer maxTicks = inductorCell.getMaxTicks();
 
-        Float tSeconds = maxTicks.floatValue() / 20f;
+        float tSeconds = maxTicks.floatValue() / 20f;
         this.tickCount = new ModWidget(relX, relY + 38, WIDTH, 20, Component.literal(maxTicks + " ticks (" + tSeconds + " seconds)"))
                 .setTextHAlignment(ModWidget.HAlignment.CENTER).setTextVAlignment(ModWidget.VAlignment.MIDDLE);
 
@@ -72,16 +72,16 @@ public class InductorGUI extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scroll) {
         if (
-                mouseX > (this.width - WIDTH) / 2 &&
-                        mouseX < (this.width + WIDTH) / 2 &&
-                        mouseY > (this.height - HEIGHT) / 2 &&
-                        mouseY < (this.height + HEIGHT) / 2
+                mouseX > (double) (this.width - WIDTH) / 2 &&
+                        mouseX < (double) (this.width + WIDTH) / 2 &&
+                        mouseY > (double) (this.height - HEIGHT) / 2 &&
+                        mouseY < (double) (this.height + HEIGHT) / 2
         ) {
             if (scroll != 0) {
-                Double dScroll = scroll;
+                double dScroll = scroll;
                 if (hasShiftDown())
                     dScroll *= 20;
-                changeTicks(dScroll.intValue());
+                changeTicks((int) dScroll);
                 return true;
             }
             return false;

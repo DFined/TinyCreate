@@ -22,7 +22,6 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 import java.util.List;
 
 public class LinkMenu extends HeldItemGhostItemMenu {
-    private final List<ItemStack> freqs;
 
     private final BlockPos pos;
     private final int cellIndex;
@@ -36,7 +35,6 @@ public class LinkMenu extends HeldItemGhostItemMenu {
         this.pos = pos;
         this.cellIndex = cellIndex;
         this.isTransmitter = isTransmitter;
-        this.freqs = freqs;
 
         ItemContainerContents contents = ItemContainerContents.fromItems(freqs);
         ItemHelper.fillItemStackHandler(contents, ghostInventory);

@@ -2,7 +2,6 @@ package com.dfined.minecraft.create.components;
 
 import com.dannyandson.tinyredstone.api.IPanelCell;
 import com.dannyandson.tinyredstone.blocks.*;
-import com.dfined.minecraft.create.TinyCreate;
 import com.dfined.minecraft.create.gui.PulseTimerGUI;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

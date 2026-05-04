@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 
 public class PulseTimerGUI extends Screen {
 
@@ -41,12 +42,12 @@ public class PulseTimerGUI extends Screen {
         int relY = (this.height - HEIGHT) / 2;
         
         Integer durationTicks = timerCell.getDurationTicks();
-        Float dSeconds = durationTicks.floatValue() / 20f;
+        float dSeconds = durationTicks.floatValue() / 20f;
         this.durationCount = new ModWidget(relX, relY + 38, WIDTH, 20, Component.literal(durationTicks + " ticks (" + dSeconds + " seconds)"))
                 .setTextHAlignment(ModWidget.HAlignment.CENTER).setTextVAlignment(ModWidget.VAlignment.MIDDLE);
 
         Integer intervalTicks = timerCell.getIntervalTicks();
-        Float iSeconds = intervalTicks.floatValue() / 20f;
+        float iSeconds = intervalTicks.floatValue() / 20f;
         this.intervalCount = new ModWidget(relX, relY + 93, WIDTH, 20, Component.literal(intervalTicks + " ticks (" + iSeconds + " seconds)"))
                 .setTextHAlignment(ModWidget.HAlignment.CENTER).setTextVAlignment(ModWidget.VAlignment.MIDDLE);
 
@@ -81,7 +82,9 @@ public class PulseTimerGUI extends Screen {
     }
 
     private void close() {
-        minecraft.setScreen(null);
+        if (minecraft != null) {
+            minecraft.setScreen(null);
+        }
     }
 
     private void toggleInvert() {
@@ -116,12 +119,12 @@ public class PulseTimerGUI extends Screen {
         this.removeWidget(this.intervalCount);
 
         Integer durationTicks = timerCell.getDurationTicks();
-        Float dSeconds = durationTicks.floatValue() / 20f;
+        float dSeconds = durationTicks.floatValue() / 20f;
         this.durationCount = new ModWidget(relX, relY + 38, WIDTH, 20, Component.literal(durationTicks + " ticks (" + dSeconds + " seconds)"))
                 .setTextHAlignment(ModWidget.HAlignment.CENTER).setTextVAlignment(ModWidget.VAlignment.MIDDLE);
 
         Integer intervalTicks = timerCell.getIntervalTicks();
-        Float iSeconds = intervalTicks.floatValue() / 20f;
+        float iSeconds = intervalTicks.floatValue() / 20f;
         this.intervalCount = new ModWidget(relX, relY + 93, WIDTH, 20, Component.literal(intervalTicks + " ticks (" + iSeconds + " seconds)"))
                 .setTextHAlignment(ModWidget.HAlignment.CENTER).setTextVAlignment(ModWidget.VAlignment.MIDDLE);
 
@@ -139,9 +142,12 @@ public class PulseTimerGUI extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         RenderSystem.setShaderTexture(0, GUI);
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        if (minecraft == null){
+            return;
+        }
         this.minecraft.getTextureManager().bindForSetup(GUI);
         int relX = (this.width - WIDTH) / 2;
         int relY = (this.height - HEIGHT) / 2;
