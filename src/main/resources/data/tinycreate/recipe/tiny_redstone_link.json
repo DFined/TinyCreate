@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:redstone_link"
+    }
+  ],
+  "result": {
+    "id": "tinycreate:tiny_redstone_link",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "simulated:redstone_inductor"
+    }
+  ],
+  "result": {
+    "id": "tinycreate:tiny_inductor",
+    "count": 8
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:pulse_timer"
+    }
+  ],
+  "result": {
+    "id": "tinycreate:tiny_pulse_timer",
+    "count": 8
+  }
+}

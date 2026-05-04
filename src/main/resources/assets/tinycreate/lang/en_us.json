@@ -1,0 +1,20 @@
+{
+  "item.tinycreate.tiny_redstone_link": "Tiny Redstone Link",
+  "item.tinycreate.tiny_analog_lever": "Tiny Analog Lever",
+  "item.tinycreate.tiny_eight_segment": "Tiny Eight Segment",
+  "item.tinycreate.tiny_inductor": "Tiny Redstone Inductor",
+  "item.tinycreate.tiny_accumulator": "Tiny Redstone Accumulator",
+  "item.tinycreate.tiny_pulse_extender": "Tiny Pulse Extender",
+  "item.tinycreate.tiny_pulse_timer": "Tiny Pulse Timer",
+  "itemGroup.tinycreate": "Tiny Create",
+  "tinycreate.configuration.title": "TinyCreate Configs",
+  "tinycreate.configuration.section.tinycreate.common.toml": "TinyCreate Configs",
+  "tinycreate.configuration.section.tinycreate.common.toml.title": "TinyCreate Configs",
+  "message.item.tinycreate.tiny_analog_lever": "A tiny-redstone lever which can be configured to output a set signal strength",
+  "message.item.tinycreate.tiny_redstone_link": "A tiny-redstone link which can be configured to send or receive wireless signals. Compatible with create's links",
+  "message.item.tinycreate.tiny_eight_segment": "A tiny-redstone eight-segment display, which shows the provided redstone power value",
+  "message.item.tinycreate.tiny_inductor": "Tiny equivalent of a Redstone Inductor from Aeronautics. Will gradually match its input strength with a configurable delay",
+  "message.item.tinycreate.tiny_accumulator": "Tiny equivalent of a Redstone Accumulator from Aeronautics. Inputs from the back increase the value output to the front, while inputs from the sides decrease it. The speed of change can be configured",
+  "message.item.tinycreate.tiny_pulse_extender": "Tiny equivalent of a Pulse Extender from Create. Turns on instantly when receiving a signal, but has a configurable delay until it turns off after the signal ends",
+  "message.item.tinycreate.tiny_pulse_timer": "Tiny equivalent of a Pulse Timer from Create. Will output pulses at a configurable frequency and duration. Can be stopped/reset by powering from the back"
+}

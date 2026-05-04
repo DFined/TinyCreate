@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:analog_lever"
+    }
+  ],
+  "result": {
+    "id": "tinycreate:tiny_analog_lever",
+    "count": 8
+  }
+}

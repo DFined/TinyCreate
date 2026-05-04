@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:nixie_tube"
+    }
+  ],
+  "result": {
+    "id": "tinycreate:tiny_eight_segment",
+    "count": 8
+  }
+}

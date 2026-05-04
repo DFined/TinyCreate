@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:pulse_extender"
+    }
+  ],
+  "result": {
+    "id": "tinycreate:tiny_pulse_extender",
+    "count": 8
+  }
+}
