@@ -51,17 +51,17 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
         TextureAtlasSprite spriteAerial = RenderHelper.getSprite(TEXTURE_AERIAL);
 
         TextureAtlasSprite spriteLight = lastOutput > 0 ? RenderHelper.getSprite(TEXTURE_LIGHT_ON) : RenderHelper.getSprite(TEXTURE_LIGHT_OFF);
-        
+
         TextureAtlasSprite spriteOverlay = this.linkProvider.isTransmitter() ? RenderHelper.getSprite(TEXTURE_LINK_TX) : RenderHelper.getSprite(TEXTURE_LINK_RX);
 
         float h = 0.25f;
         int color = 0xFFFFFFFF;
-        
+
         // 1. Base Panel (1x1x0.25)
         matrixStack.pushPose();
-        matrixStack.scale(1f, 1f, h); 
+        matrixStack.scale(1f, 1f, h);
         matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
-        matrixStack.translate(-1f, -1f, 1f); 
+        matrixStack.translate(-1f, -1f, 1f);
         RenderHelper.drawCube(matrixStack, builder, spriteBase, combinedLight, color, alpha);
         matrixStack.popPose();
 
@@ -70,7 +70,7 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
         matrixStack.translate(0.875f, 0.875f, h); // move to back-right corner
         matrixStack.scale(0.125f, 0.125f, 0.375f);
         matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
-        matrixStack.translate(-1f, -1f, 1f); 
+        matrixStack.translate(-1f, -1f, 1f);
         RenderHelper.drawCube(matrixStack, builder, spriteAerial, combinedLight, color, alpha);
         matrixStack.popPose();
 
@@ -79,7 +79,7 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
         matrixStack.translate(0.875f, 0.875f, h + 0.375f); // move on top of aerial
         matrixStack.scale(0.125f, 0.125f, 0.125f);
         matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
-        matrixStack.translate(-1f, -1f, 1f); 
+        matrixStack.translate(-1f, -1f, 1f);
         RenderHelper.drawCube(matrixStack, builder, spriteLight, combinedLight, color, alpha);
         matrixStack.popPose();
 
@@ -143,17 +143,14 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
 
     private void updatePowerState(PanelCellPos cellPos) {
         int input = Math.max(
-            Math.max(getInputFrom(cellPos, Side.FRONT), getInputFrom(cellPos, Side.BACK)),
-            Math.max(getInputFrom(cellPos, Side.LEFT), getInputFrom(cellPos, Side.RIGHT))
+                Math.max(getInputFrom(cellPos, Side.FRONT), getInputFrom(cellPos, Side.BACK)),
+                Math.max(getInputFrom(cellPos, Side.LEFT), getInputFrom(cellPos, Side.RIGHT))
         );
 
         lastOutput = input;
         var linkInterface = this.linkProvider.get(cellPos);
-        var currentPower = linkInterface.getLastStrength();
-        if (currentPower != input) {
-            linkInterface.setReceivedStrength(input);
-            linkInterface.forceUpdate();
-        }
+        linkInterface.setReceivedStrength(input);
+        linkInterface.forceUpdate();
     }
 
     private int getInputFrom(PanelCellPos cellPos, Side side) {

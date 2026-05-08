@@ -19,6 +19,6 @@ Releases available at:
 [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tinycreate) or [Modrinth](https://modrinth.com/mod/tinycreate)
 -----------------
 ## Contributing
-Contributions to the mod are appreciated. Create a feature-branch, open a PR and I will review it when I have time.
+Contributions to the mod are appreciated. Create a fork, open a PR to the relevant release-{version} branch and I will review it when I have time.
 Before starting work on a major feature, I recommend reaching out to me through creating a [discussion](https://github.com/DFined/TinyCreate/discussions/new?category=ideas), so that I can warn you 
 if your ideas fundamentally clash with my vision for this project or are unlikely to be accepted for another reason.
