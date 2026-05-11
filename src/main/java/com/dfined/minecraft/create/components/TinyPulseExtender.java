@@ -2,6 +2,7 @@ package com.dfined.minecraft.create.components;
 
 import com.dannyandson.tinyredstone.api.IPanelCell;
 import com.dannyandson.tinyredstone.blocks.*;
+import com.dfined.minecraft.create.TinyCreate;
 import com.dfined.minecraft.create.gui.PulseLengthenerGUI;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -16,8 +17,6 @@ public class TinyPulseExtender implements IPanelCell {
 
     public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "block/repeater");
     public static final ResourceLocation CUBE_TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "block/purple_terracotta");
-    public static final TextureAtlasSprite TEXTURE_ATLAS_SPRITE = RenderHelper.getSprite(TEXTURE);
-    public static final TextureAtlasSprite CUBE_ATLAS_SPRITE = RenderHelper.getSprite(CUBE_TEXTURE);
     private int currentPower = 0;
     private int tickCounter = 0;
     private int maxTicks = 20;
@@ -29,11 +28,13 @@ public class TinyPulseExtender implements IPanelCell {
     @Override
     public void render(PoseStack matrixStack, MultiBufferSource buffer, int combinedLight, int combinedOverlay, float alpha) {
         VertexConsumer builder = buffer.getBuffer((double) alpha == (double) 1.0F ? RenderType.solid() : RenderType.translucent());
+        TextureAtlasSprite sprite = RenderHelper.getSprite(TEXTURE);
+        TextureAtlasSprite cubeSprite = RenderHelper.getSprite(CUBE_TEXTURE);
 
         matrixStack.pushPose();
         matrixStack.translate(0, 0, 0.125);
         matrixStack.scale(1f, 1f, 0.125f);
-        RenderHelper.drawCube(matrixStack, builder, TEXTURE_ATLAS_SPRITE, combinedLight, 0xFFFFFFFF, alpha);
+        RenderHelper.drawCube(matrixStack, builder, sprite, combinedLight, 0xFFFFFFFF, alpha);
         matrixStack.popPose();
 
         int color = 0xFFFFFFFF;
@@ -41,8 +42,8 @@ public class TinyPulseExtender implements IPanelCell {
         matrixStack.translate(0.25, 0.25, 0.125f + 0.001f);
         matrixStack.scale(0.5f, 0.5f, 1);
         RenderHelper.drawRectangle(builder, matrixStack, 0, 1, 0, 1,
-                CUBE_ATLAS_SPRITE.getU0(), CUBE_ATLAS_SPRITE.getU1(),
-                CUBE_ATLAS_SPRITE.getV1(), CUBE_ATLAS_SPRITE.getV0(),
+                cubeSprite.getU0(), cubeSprite.getU1(),
+                cubeSprite.getV1(), cubeSprite.getV0(),
                 combinedLight, color, alpha);
         matrixStack.popPose();
     }

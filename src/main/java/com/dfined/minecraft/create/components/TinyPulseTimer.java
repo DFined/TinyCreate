@@ -16,7 +16,6 @@ public class TinyPulseTimer implements IPanelCell {
 
     public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "block/repeater");
     public static final ResourceLocation CLOCK_TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "item/clock_00");
-    public static final TextureAtlasSprite CLOCK_SPRITE = RenderHelper.getSprite(CLOCK_TEXTURE);
     private int currentPower = 0;
     private int tickCounter = 0;
     private int intervalTicks = 20;
@@ -30,6 +29,7 @@ public class TinyPulseTimer implements IPanelCell {
     public void render(PoseStack matrixStack, MultiBufferSource buffer, int combinedLight, int combinedOverlay, float alpha) {
         VertexConsumer builder = buffer.getBuffer((double) alpha == (double) 1.0F ? RenderType.solid() : RenderType.translucent());
         TextureAtlasSprite sprite = RenderHelper.getSprite(TEXTURE);
+        TextureAtlasSprite clockSprite = RenderHelper.getSprite(CLOCK_TEXTURE);
 
         matrixStack.pushPose();
         matrixStack.translate(0, 0, 0.125f);
@@ -42,8 +42,8 @@ public class TinyPulseTimer implements IPanelCell {
         matrixStack.translate(0.25, 0.25, 0.125f + 0.001f);
         matrixStack.scale(0.5f, 0.5f, 1);
         RenderHelper.drawRectangle(builder, matrixStack, 0, 1, 0, 1,
-                CLOCK_SPRITE.getU0(), CLOCK_SPRITE.getU1(),
-                CLOCK_SPRITE.getV1(), CLOCK_SPRITE.getV0(),
+                clockSprite.getU0(), clockSprite.getU1(),
+                clockSprite.getV1(), clockSprite.getV0(),
                 combinedLight, color, alpha);
         matrixStack.popPose();
     }
