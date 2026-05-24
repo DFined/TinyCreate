@@ -3,6 +3,9 @@
   "ingredients": [
     {
       "item": "create:analog_lever"
+    },
+    {
+      "item": "tinyredstone:silicon"
     }
   ],
   "result": {

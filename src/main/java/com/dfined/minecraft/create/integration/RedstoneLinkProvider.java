@@ -2,7 +2,7 @@ package com.dfined.minecraft.create.integration;
 
 import com.dannyandson.tinyredstone.blocks.PanelCellPos;
 import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
 
@@ -45,21 +45,14 @@ public class RedstoneLinkProvider {
         }
     }
 
-    public RedstoneLinkNetworkHandler.Frequency getFreq1() {
-        return linkInterface == null ? this.freq1 : linkInterface.getFreq1();
+    public ItemStack getFreq1() {
+        return (linkInterface == null ? this.freq1 : linkInterface.getFreq1()).getStack();
     }
 
-    public RedstoneLinkNetworkHandler.Frequency getFreq2() {
-        return linkInterface == null ? this.freq2 : linkInterface.getFreq2();
+    public ItemStack getFreq2() {
+        return (linkInterface == null ? this.freq2 : linkInterface.getFreq2()).getStack();
     }
 
-    public String getFreq1Str() {
-        return BuiltInRegistries.ITEM.getKey(getFreq1().getStack().getItem()).toString();
-    }
-
-    public String getFreq2Str() {
-        return BuiltInRegistries.ITEM.getKey(getFreq2().getStack().getItem()).toString();
-    }
 
     public void cleanUp() {
         if (linkInterface != null){

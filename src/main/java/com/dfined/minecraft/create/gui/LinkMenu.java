@@ -8,8 +8,6 @@ import com.dfined.minecraft.create.TinyRedstoneLink;
 import com.simibubi.create.foundation.gui.menu.HeldItemGhostItemMenu;
 import com.simibubi.create.foundation.item.ItemHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -56,18 +54,12 @@ public class LinkMenu extends HeldItemGhostItemMenu {
         this.isTransmitter = transmitter;
     }
 
-    public ResourceLocation getFreq1() {
-        if (!ghostInventory.getStackInSlot(0).isEmpty()) {
-            return BuiltInRegistries.ITEM.getKey(ghostInventory.getStackInSlot(0).getItem());
-        }
-        return ResourceLocation.parse("minecraft:air");
+    public ItemStack getFreq1() {
+        return ghostInventory.getStackInSlot(0).copy();
     }
 
-    public ResourceLocation getFreq2() {
-        if (!ghostInventory.getStackInSlot(1).isEmpty()) {
-            return BuiltInRegistries.ITEM.getKey(ghostInventory.getStackInSlot(1).getItem());
-        }
-        return ResourceLocation.parse("minecraft:air");
+    public ItemStack getFreq2() {
+        return ghostInventory.getStackInSlot(1).copy();
     }
 
     @Override
@@ -109,8 +101,8 @@ public class LinkMenu extends HeldItemGhostItemMenu {
                 PanelCellPos cPos = PanelCellPos.fromIndex(panelTile, cellIndex);
                 IPanelCell cell = cPos.getIPanelCell();
                 if (cell instanceof TinyRedstoneLink link) {
-                    ResourceLocation freq1 = getFreq1();
-                    ResourceLocation freq2 = getFreq2();
+                    ItemStack freq1 = getFreq1();
+                    ItemStack freq2 = getFreq2();
                     link.updateFrequencies(freq1, freq2);
                     panelTile.flagSync();
                 }

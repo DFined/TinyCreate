@@ -3,6 +3,9 @@
   "ingredients": [
     {
       "item": "create:pulse_extender"
+    },
+    {
+      "item": "tinyredstone:silicon"
     }
   ],
   "result": {

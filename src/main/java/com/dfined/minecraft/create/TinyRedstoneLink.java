@@ -14,8 +14,12 @@ import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,7 +37,7 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
 
     public TinyRedstoneLink() {
         linkProvider = new RedstoneLinkProvider(
-                RedstoneLinkNetworkHandler.Frequency.EMPTY, RedstoneLinkNetworkHandler.Frequency.EMPTY, false
+                RedstoneLinkNetworkHandler.Frequency.of(ItemStack.EMPTY), RedstoneLinkNetworkHandler.Frequency.of(ItemStack.EMPTY), false
         );
     }
 
@@ -165,21 +169,39 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
         PanelTile panelTile = cellPos.getPanelTile();
         if (panelTile.getLevel() != null && !panelTile.getLevel().isClientSide() && player instanceof ServerPlayer serverPlayer) {
             var items = new ArrayList<ItemStack>();
-            items.add(linkProvider.getFreq1().getStack());
-            items.add(linkProvider.getFreq2().getStack());
+            items.add(linkProvider.getFreq1());
+            items.add(linkProvider.getFreq2());
             MenuProvider provider = new SimpleMenuProvider((id, inv, p) ->
                     new LinkMenu(id, inv, player.getMainHandItem(), panelTile.getBlockPos(), cellPos.getIndex(), linkProvider.isTransmitter(), items),
                     Component.literal("Redstone Link")
             );
             serverPlayer.openMenu(provider, buf -> {
-                buf.writeBlockPos(panelTile.getBlockPos());
-                buf.writeInt(cellPos.getIndex());
-                buf.writeBoolean(linkProvider.isTransmitter());
-                buf.writeUtf(linkProvider.getFreq1Str());
-                buf.writeUtf(linkProvider.getFreq2Str());
+                encode(buf, linkProvider.isTransmitter(), linkProvider.getFreq1(), linkProvider.getFreq2(), panelTile.getBlockPos(), cellPos.getIndex());
             });
         }
         return true;
+    }
+
+    public static void encode(RegistryFriendlyByteBuf buf, boolean isTransmitter, ItemStack freq1, ItemStack freq2, BlockPos pos, int index) {
+        buf.writeBlockPos(pos);
+        buf.writeInt(index);
+        buf.writeBoolean(isTransmitter);
+        buf.writeBoolean(freq1.isEmpty());
+        if (!freq1.isEmpty()) {
+            ItemStack.STREAM_CODEC.encode(buf, freq1);
+        }
+        buf.writeBoolean(freq2.isEmpty());
+        if (!freq2.isEmpty()) {
+            ItemStack.STREAM_CODEC.encode(buf, freq2);
+        }
+    }
+
+    public static ItemStack readFreq(RegistryFriendlyByteBuf buf){
+        var isEmpty = buf.readBoolean();
+        if (isEmpty) {
+            return ItemStack.EMPTY;
+        }
+        return ItemStack.STREAM_CODEC.decode(buf);
     }
 
     public boolean hasActivation() {
@@ -189,22 +211,33 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
     public CompoundTag writeNBT() {
         CompoundTag nbt = new CompoundTag();
         nbt.putBoolean("isTransmitter", this.linkProvider.isTransmitter());
-        RedstoneLinkNetworkHandler.Frequency freq1 = linkProvider.getFreq1();
-        RedstoneLinkNetworkHandler.Frequency freq2 = linkProvider.getFreq2();
-        nbt.putString("freq1", BuiltInRegistries.ITEM.getKey(freq1.getStack().getItem()).toString());
-        nbt.putString("freq2", BuiltInRegistries.ITEM.getKey(freq2.getStack().getItem()).toString());
+        if (!linkProvider.getFreq1().isEmpty()) {
+            nbt.put("freq1", linkProvider.getFreq1().save(RegistryAccess.EMPTY));
+        }
+        if (!linkProvider.getFreq2().isEmpty()) {
+            nbt.put("freq2", linkProvider.getFreq2().save(RegistryAccess.EMPTY));
+        }
         nbt.putInt("lastPower", lastOutput);
         return nbt;
     }
 
     public void readNBT(CompoundTag compoundNBT) {
         boolean isTransmitter = compoundNBT.getBoolean("isTransmitter");
-        RedstoneLinkNetworkHandler.Frequency freq1 = RedstoneLinkNetworkHandler.Frequency.of(
-                new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(compoundNBT.getString("freq1"))))
-        );
-        RedstoneLinkNetworkHandler.Frequency freq2 = RedstoneLinkNetworkHandler.Frequency.of(
-                new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(compoundNBT.getString("freq2"))))
-        );
+        ItemStack item1 = null;
+        ItemStack item2 = null;
+        if (compoundNBT.contains("freq1", Tag.TAG_STRING)) {
+            item1 = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(compoundNBT.getString("freq1"))));
+        } else {
+            item1 = ItemStack.parseOptional(RegistryAccess.EMPTY, compoundNBT.getCompound("freq1"));
+        }
+        if (compoundNBT.contains("freq2", Tag.TAG_STRING)) {
+            item2 = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(compoundNBT.getString("freq2"))));
+        } else {
+            item2 = ItemStack.parseOptional(RegistryAccess.EMPTY, compoundNBT.getCompound("freq2"));
+        }
+        RedstoneLinkNetworkHandler.Frequency freq1 = RedstoneLinkNetworkHandler.Frequency.of(item1);
+        RedstoneLinkNetworkHandler.Frequency freq2 = RedstoneLinkNetworkHandler.Frequency.of(item2);
+
         linkProvider.updateFrequencies(freq1, freq2);
         linkProvider.setTransmitter(isTransmitter);
         lastOutput = compoundNBT.getInt("lastPower");
@@ -213,18 +246,18 @@ public class TinyRedstoneLink implements IPanelCell, IPanelCellInfoProvider {
 
     public void addInfo(IOverlayBlockInfo overlayBlockInfo, PanelTile panelTile, PosInPanelCell pos) {
         overlayBlockInfo.addText("Mode", this.linkProvider.isTransmitter() ? "Transmitter" : "Receiver");
-        overlayBlockInfo.addText("Freq 1", this.linkProvider.getFreq1().getStack().getItem().toString());
-        overlayBlockInfo.addText("Freq 2", this.linkProvider.getFreq2().getStack().getItem().toString());
+        overlayBlockInfo.addText("Freq 1", this.linkProvider.getFreq1().getItem().toString());
+        overlayBlockInfo.addText("Freq 2", this.linkProvider.getFreq2().getItem().toString());
     }
 
     public PanelCellVoxelShape getShape() {
         return PanelCellVoxelShape.QUARTERCELLSLAB;
     }
 
-    public void updateFrequencies(ResourceLocation freq1, ResourceLocation freq2) {
+    public void updateFrequencies(ItemStack freq1, ItemStack freq2) {
         linkProvider.updateFrequencies(
-                RedstoneLinkNetworkHandler.Frequency.of(new ItemStack(BuiltInRegistries.ITEM.get(freq1), 1)),
-                RedstoneLinkNetworkHandler.Frequency.of(new ItemStack(BuiltInRegistries.ITEM.get(freq2), 1))
+                RedstoneLinkNetworkHandler.Frequency.of(freq1),
+                RedstoneLinkNetworkHandler.Frequency.of(freq2)
         );
         dirty = true;
     }

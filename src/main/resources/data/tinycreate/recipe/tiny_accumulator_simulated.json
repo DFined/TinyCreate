@@ -9,6 +9,9 @@
   "ingredients": [
     {
       "item": "simulated:redstone_accumulator"
+    },
+    {
+      "item": "tinyredstone:silicon"
     }
   ],
   "result": {

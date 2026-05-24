@@ -6,32 +6,29 @@ import com.dannyandson.tinyredstone.blocks.PanelTile;
 import com.dfined.minecraft.create.TinyCreate;
 import com.dfined.minecraft.create.TinyRedstoneLink;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
-public record LinkSyncPacket(BlockPos pos, int cellIndex, boolean isTransmitter, ResourceLocation freq1, ResourceLocation freq2) implements CustomPacketPayload {
+public record LinkSyncPacket(BlockPos pos, int cellIndex, boolean isTransmitter, ItemStack freq1, ItemStack freq2) implements CustomPacketPayload {
 
     public static final Type<LinkSyncPacket> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(TinyCreate.MODID, "link_sync"));
 
-    public static final StreamCodec<FriendlyByteBuf, LinkSyncPacket> STREAM_CODEC =
+    public static final StreamCodec<RegistryFriendlyByteBuf, LinkSyncPacket> STREAM_CODEC =
             StreamCodec.of(LinkSyncPacket::write, LinkSyncPacket::read);
 
-    public static LinkSyncPacket read(FriendlyByteBuf buf) {
-        return new LinkSyncPacket(buf.readBlockPos(), buf.readInt(), buf.readBoolean(), buf.readResourceLocation(), buf.readResourceLocation());
+    public static LinkSyncPacket read(RegistryFriendlyByteBuf buf) {
+        return new LinkSyncPacket(buf.readBlockPos(), buf.readInt(), buf.readBoolean(), TinyRedstoneLink.readFreq(buf), TinyRedstoneLink.readFreq(buf));
     }
 
-    public static void write(FriendlyByteBuf buf, LinkSyncPacket msg) {
-        buf.writeBlockPos(msg.pos);
-        buf.writeInt(msg.cellIndex);
-        buf.writeBoolean(msg.isTransmitter);
-        buf.writeResourceLocation(msg.freq1);
-        buf.writeResourceLocation(msg.freq2);
+    public static void write(RegistryFriendlyByteBuf buf, LinkSyncPacket msg) {
+        TinyRedstoneLink.encode(buf, msg.isTransmitter, msg.freq1, msg.freq2, msg.pos, msg.cellIndex);
     }
 
     public static void handle(LinkSyncPacket msg, IPayloadContext ctx) {

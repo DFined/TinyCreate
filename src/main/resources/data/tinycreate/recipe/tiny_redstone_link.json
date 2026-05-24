@@ -3,6 +3,9 @@
   "ingredients": [
     {
       "item": "create:redstone_link"
+    },
+    {
+      "item": "tinyredstone:silicon"
     }
   ],
   "result": {

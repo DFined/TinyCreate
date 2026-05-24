@@ -3,6 +3,9 @@
   "ingredients": [
     {
       "item": "create:nixie_tube"
+    },
+    {
+      "item": "tinyredstone:silicon"
     }
   ],
   "result": {
