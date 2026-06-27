@@ -17,7 +17,7 @@
       "item": "create:polished_rose_quartz"
     },
     {
-      "item": "tinyredstone:silicon"
+      "tag": "c:silicon"
     }
   ],
   "result": {
