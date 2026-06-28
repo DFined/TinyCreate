@@ -11,7 +11,7 @@
       "item": "simulated:redstone_accumulator"
     },
     {
-      "item": "tinyredstone:silicon"
+      "tag": "c:silicon"
     }
   ],
   "result": {

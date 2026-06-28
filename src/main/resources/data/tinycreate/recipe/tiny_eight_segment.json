@@ -5,7 +5,7 @@
       "item": "create:nixie_tube"
     },
     {
-      "item": "tinyredstone:silicon"
+      "tag": "c:silicon"
     }
   ],
   "result": {

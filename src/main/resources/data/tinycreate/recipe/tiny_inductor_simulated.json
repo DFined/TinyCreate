@@ -11,7 +11,7 @@
       "item": "simulated:redstone_inductor"
     },
     {
-      "item": "tinyredstone:silicon"
+      "tag": "c:silicon"
     }
   ],
   "result": {
